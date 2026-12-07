@@ -41,7 +41,7 @@ from: everything below was copied once, adapted, and is maintained here.
 
 - **Source**: the direct-scan and heap-based closure-layer algorithms for
   directed forests developed for the manuscript's own computational study,
-  "On parametric Maximum Closure Problems over precedence forests" (Dose,
+  "Parametric maximum closure on precedence forests" (Dose,
   Furini, Locatelli), previously maintained in a separate repository.
 - **Destination**: `src/pac.cpp`, `src/dpac.cpp`, `src/hpac.cpp`,
   `src/dhpac.cpp`, `src/hipac.cpp`, `src/hopac.cpp`.

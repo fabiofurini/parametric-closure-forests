@@ -5,7 +5,7 @@ Valerio Dose · Fabio Furini · Marco Locatelli
 
 *Browsable edition of [`report/computational_report.pdf`](../../report/computational_report.pdf); generated from the same LaTeX source by `tools/emit_markdown_report.py`, so the numbers are the same.*
 
-This report accompanies the manuscript *“On parametric Maximum Closure Problems over precedence forests”*. The manuscript states the algorithms, their analysis, and the few experiments needed to support the theory. This report is the complement: the full experimental record, and specifically the material the manuscript does not carry –
+This report accompanies the manuscript *“Parametric maximum closure on precedence forests”*. The manuscript states the algorithms, their analysis, and the few experiments needed to support the theory. This report is the complement: the full experimental record, and specifically the material the manuscript does not carry –
 
 - absolute running times of *every* algorithm at *every* size of every campaign, not a selection;
 - breakdowns by *arc density* and by *coefficient family*, which is where the interesting structure turns out to be ([Large sizes, and the effect of density](08-random-forests.md#large-sizes-and-the-effect-of-density));

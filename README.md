@@ -6,8 +6,9 @@
 C++ implementation, benchmark infrastructure, reproducible instances and
 raw/processed results for:
 
-> **"On parametric Maximum Closure Problems over precedence forests"**
+> **"Parametric maximum closure on precedence forests"**
 > Valerio Dose, Fabio Furini, Marco Locatelli
+> [arXiv:2606.22018](https://arxiv.org/abs/2606.22018)
 
 Code, instance generators, benchmark instances and results all live in
 this one repository.

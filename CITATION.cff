@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it and the accompanying manuscript once it is public."
+message: "If you use this software, please cite it and the accompanying paper (arXiv:2606.22018)."
 title: "parametric-closure-forests: exact algorithms for parametric maximum closure on directed forests"
 type: software
 authors:
@@ -14,14 +14,22 @@ abstract: >
   parametric maximum-closure problem on directed forests: PaC, DPaC, HPaC,
   DHPaC, HIPaC, HOPaC and a rake-and-compress (RaC) algorithm, together with an
   exhaustive-enumeration oracle, reproducible instance generators and a
-  benchmark/aggregation pipeline. This repository accompanies a forthcoming
-  paper on the parametric closure problem; it is independent from, and does
-  not depend on, the precedence-constrained knapsack (PCKP) codebase and
-  arXiv paper it was ported from.
+  benchmark/aggregation pipeline. This repository accompanies the paper
+  "Parametric maximum closure on precedence forests" by V. Dose, F. Furini
+  and M. Locatelli (arXiv:2606.22018); it does not depend on the
+  precedence-constrained knapsack (PCKP) codebase it was ported from.
 preferred-citation:
   type: article
-  title: "Parametric maximum closure on directed forests: exact algorithms and computational study"
+  title: "Parametric maximum closure on precedence forests"
   authors:
+    - family-names: Dose
+      given-names: Valerio
     - family-names: Furini
       given-names: Fabio
-  status: in-preparation
+    - family-names: Locatelli
+      given-names: Marco
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2606.22018"
+  url: "https://arxiv.org/abs/2606.22018"

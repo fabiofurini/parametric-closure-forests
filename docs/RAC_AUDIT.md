@@ -22,7 +22,7 @@ traversal logic differs between the two files.
 
 Each of the twelve required correspondence items is checked against
 both (a) the legacy/ported C++ source and (b) the manuscript's RaC section
-("On parametric Maximum Closure Problems over precedence forests", Dose,
+("Parametric maximum closure on precedence forests", Dose,
 Furini, Locatelli, maintained in a separate repository), and against the
 acceptance tests in `docs/RAC_SPECIFICATION.md`.
 
