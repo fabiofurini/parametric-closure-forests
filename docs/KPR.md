@@ -48,10 +48,10 @@ Advances in Computing Research 5:47–72, 1989.
 For every vertex $v$ let $\theta_v$ be the threshold of $v$, i.e. the ratio $P/W$ of the
 closure layer that contains $v$ [DFL26]. Consider the weighted $L_2$ isotonic regression
 
-$$
-\min_{x\in\mathbb R^V}\ \sum_v \Big(\tfrac12 w_v x_v^2 - p_v x_v\Big)
-\quad\text{s.t.}\quad x_u\le x_v\ \ \forall (u,v)\in A. \tag{IR}
-$$
+```math
+\min_{x\in\mathbb{R}^V} \sum_v \Big(\tfrac12 w_v x_v^2 - p_v x_v\Big)
+\quad\text{s.t.}\quad x_u\le x_v \quad \forall (u,v)\in A. \tag{IR}
+```
 
 Its objective is strictly convex ($w_v>0$), so it has a unique minimizer $x^\star$.
 
@@ -59,15 +59,15 @@ Hochbaum's threshold theorem [H01], stated as Theorem 1 in [KPR16], says the fol
 Let $f_v$ be the unary terms of a separable convex problem with "monotone" pairwise terms.
 For fixed $\lambda$, define the binary problem
 $\min_y \sum_v f_v'(\lambda)\,y_v + (\text{pairwise terms on } y)$. Then its minimal
-minimizer is $\{v : x^\star_v \ge \lambda\}$.
+minimizer is $\lbrace v : x^\star_v \ge \lambda\rbrace$.
 
 In (IR), $f_v'(\lambda)=w_v\lambda-p_v$ and the pairwise terms are the hard constraints
-$y_u\le y_v$. The binary problem is therefore $\min_{S \text{ closed}} \sum_{v\in S}
-(w_v\lambda - p_v)$, i.e. exactly our maximum closure at $\lambda$. Hence:
+$y_u\le y_v$. The binary problem is therefore $\min_{S \text{ closed}} \sum_{v\in S} (w_v\lambda - p_v)$,
+i.e. exactly our maximum closure at $\lambda$. Hence:
 
-> $\{v: x^\star_v\ge\lambda\}$ is the minimal optimal closure for every $\lambda$, so
+> $\lbrace v: x^\star_v\ge\lambda\rbrace$ is the minimal optimal closure for every $\lambda$, so
 > $\theta_v = x^\star_v$ for every $v$, and the closure layers are the **level sets** of
-> $x^\star$ (the value of a level set $L$ is $P(L)/W(L)$).
+> $`x^\star`$ (the value of a level set $`L`$ is $`P(L)/W(L)`$).
 
 The implementation checks this last identity at run time: every level set's $P/W$ must
 equal its computed value, otherwise it throws.
@@ -76,7 +76,7 @@ equal its computed value, otherwise it throws.
 
 [KPR16] minimize $\sum_v f_v(x_v) + \sum_{(i,j)\in E} f_{ij}(x_j-x_i)$ on a tree whose edges
 $E$ are oriented towards a root. In the convex case (their Sec. 4) the edge term is
-$f_{ij}(z)=w^-_{ij}z$ for $z<0$ and $w^+_{ij}z$ for $z\ge0$, with $w^-_{ij}\le w^+_{ij}$.
+$`f_{ij}(z)=w^-_{ij}z`$ for $`z<0`$ and $`w^+_{ij}z`$ for $`z\ge0`$, with $`w^-_{ij}\le w^+_{ij}`$.
 
 Root each component of our forest at any vertex. For a child $c$ with parent $q$:
 
@@ -91,12 +91,14 @@ Algorithm 2 of [KPR16] passes **derivatives** of the dynamic-programming message
 leaves to the root, then fixes the variables from the root to the leaves. With
 $g_k(z)=f_k'(z)=w_kz-p_k$, the forward pass computes, for every vertex $k$:
 
-$$
-\hat m_k(z) = g_k(z) + \sum_{c\ \text{child of}\ k} m_c(z),\qquad
+```math
+\hat m_k(z) = g_k(z) + \sum_{c \in \mathrm{ch}(k)} m_c(z),\qquad
 m_k = \operatorname{clip}_{[w^-,w^+]}(\hat m_k).
-$$
+```
 
-The backward pass then sets $x_k=\operatorname{clip}_{[\lambda^-_k,\lambda^+_k]}(x_{\text{parent}})$,
+Here $\mathrm{ch}(k)$ is the set of children of $k$.
+
+The backward pass then sets $`x_k=\operatorname{clip}_{[\lambda^-_k,\lambda^+_k]}(x_{\text{parent}})`$,
 where $\lambda^\pm_k$ are the points where $\hat m_k$ crosses $w^\pm$.
 
 With our edge terms, one side of the clip is infinite and the other is $0$. Let $\ell_k$ be
@@ -132,11 +134,11 @@ The operations are then:
 
 - **Sum** (adding the children and $g_k$): add the asymptotes and take the union of the
   breakpoints.
-- **$\min(\hat m_k,0)$**: pop the right-most breakpoints while $\hat m_k$ is positive
+- **Clip from above**, $m_k=\min(\hat m_k,0)$: pop the right-most breakpoints while $\hat m_k$ is positive
   there. The zero then lies on the right-most remaining piece:
   $\ell_k=-b^+/a^+=P(F)/W(F)$. Insert one breakpoint $(\ell_k,-a^+,-b^+)$; to its right
   the message is now identically $0$.
-- **$\max(\hat m_k,0)$**: the same from the left, inserting $(\ell_k,a^-,b^-)$.
+- **Clip from below**, $m_k=\max(\hat m_k,0)$: the same from the left, inserting $(\ell_k,a^-,b^-)$.
 
 Each $\ell_k$ is thus a ratio $P(F)/W(F)$ of 64-bit integers. Every sign test
 $a\lambda+b$ is a product of 64-bit integers compared in 128-bit arithmetic. There is no
@@ -185,16 +187,16 @@ agrees with it and adds what the implementation and the measurements show.
   threshold. Both handle mixed orientations and several components, and both are exact
   in integer and rational arithmetic.
 - **Same quantities.** For a vertex $i$ and its subtree $T_i$, let
-  $F^\sigma_i(\lambda)=\max\{\sum_{v\in T_i}(p_v-\lambda w_v)x_v : x \text{ closed},
-  x_i=\sigma\}$ for $\sigma\in\{0,1\}$. RaC's cluster functions $f^\sigma_{\mathcal C}$
-  with border $\{i\}$ are these $F^\sigma_i$, up to the contribution of $i$. KPR's message
+  $F^\sigma_i(\lambda)=\max\lbrace\sum_{v\in T_i}(p_v-\lambda w_v)x_v : x \text{ closed}, x_i=\sigma\rbrace$
+  for $\sigma\in\lbrace 0,1\rbrace$. RaC's cluster functions $f^\sigma_{\mathcal C}$
+  with border $\lbrace i\rbrace$ are these $F^\sigma_i$, up to the contribution of $i$. KPR's message
   is their difference: $\hat m_i(\lambda) = -(F^1_i(\lambda)-F^0_i(\lambda))$.
   M. Locatelli verified this numerically on 600 random trees.
 - **Same elementary operations.**
   - **Rake ↔ message sum.** Both add up the functions of the subtrees hanging from the
     same vertex.
-  - **Compress1 ↔ clip.** Internalizing a vertex $c$ with border $\{c,q\}$ through the
-    arc $(c,q)$ gives $f'^1-f'^0=\max\{0,F^1_c-F^0_c\}$, i.e. $m_c=\min(\hat m_c,0)$:
+  - **Compress1 ↔ clip.** Internalizing a vertex $c$ with border $\lbrace c,q\rbrace$ through the
+    arc $(c,q)$ gives $\tilde f^1-\tilde f^0=\max(0,F^1_c-F^0_c)$ for the new cluster functions $\tilde f^\sigma$, i.e. $m_c=\min(\hat m_c,0)$:
     exactly the specialized clip of Step 3. The arc $(q,c)$ is symmetric.
 - **Same bounds:** $O(n\log n)$ time on any forest.
 
