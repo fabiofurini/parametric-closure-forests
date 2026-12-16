@@ -1,0 +1,9 @@
+date_utc=2026-12-16T13:23:21Z
+git_commit=5004750f4162878e2bb7b2b6df6c145bd0e68f14
+git_branch=kpr
+git_status=0 modified tracked files (must be 0)
+Linux canarino 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 GNU/Linux
+model name	: Intel(R) Core(TM) i5-14500T
+MemTotal:       15523436 kB
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+powersave

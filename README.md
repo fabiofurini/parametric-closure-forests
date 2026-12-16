@@ -1,48 +1,5 @@
 # Parametric Closure on Forests — Source Code, Instances & Results
 
-> **Update after release v0.4.0.** The version cited by the paper and by
-> arXiv:2606.22018 is the tagged release
-> [v0.4.0](https://github.com/fabiofurini/parametric-closure-forests/tree/v0.4.0).
->
-> **What `main` adds to v0.4.0** (December 2026, after the TALG desk reject, which
-> pointed to Kolmogorov–Pock–Rolinek 2016):
->
-> - **`kpr`**: the Kolmogorov–Pock–Rolinek tree dynamic program [KPR16] combined with
->   Hochbaum's threshold theorem [H01], specialized to parametric closure: any forest, $O(n\log n)$ time, $O(n)$ space, exact integer arithmetic.
->   Code in [`src/kpr.cpp`](src/kpr.cpp); how it works in
->   [KPR: the isotonic-regression route](#kpr-the-isotonic-regression-route); how it is
->   derived from [KPR16] and [H01], and how it compares with RaC, in
->   [`docs/KPR.md`](docs/KPR.md).
-> - **Tests**: KPR is checked by `pcf_tests` against the enumeration oracle and against
->   PaC/HPaC on the same instances as every other algorithm
->   ([`docs/VALIDATION.md`](docs/VALIDATION.md)).
-> - **Paired campaign**: [`tools/run_kpr_campaigns.sh`](tools/run_kpr_campaigns.sh) reruns
->   campaigns B, C, D and E of the paper on seeds 0–2 (4,860 official instances, verified
->   by sha256) with KPR in the same `pcf_benchmark` invocation as HPaC, RaC and
->   HIPaC/HOPaC, 6 lanes on 6 P-cores. Result (16 Dec 2026): 69,552 runs, 0 failures,
->   identical layer sequences on every instance, and **KPR is the fastest algorithm on
->   every instance**. At $n=10^5$, HPaC/KPR ≈ 3.5, RaC/KPR ≈ 24–30 and
->   HIPaC (or HOPaC)/KPR ≈ 1.8. The raw CSVs and the analysis are in the private paper
->   repository (`parametric-closure-forests-paper`, folder `KPR_EXPERIMENT_2026-12-16`);
->   rerunning the script writes them to `results/raw_kpr/` (not committed).
->
-> **References**
->
-> - [DFL26] V. Dose, F. Furini, M. Locatelli. *Parametric maximum closure on precedence
->   forests*. [arXiv:2606.22018](https://arxiv.org/abs/2606.22018), 2026 (desk-rejected by
->   ACM TALG, TALG-2026-0145, 16 Dec 2026).
-> - [KPR16] V. Kolmogorov, T. Pock, M. Rolinek. *Total variation on a tree*. SIAM Journal
->   on Imaging Sciences 9(2):605–636, 2016.
->   [doi:10.1137/15M1010257](https://doi.org/10.1137/15M1010257),
->   [arXiv:1502.07770](https://arxiv.org/abs/1502.07770). Algorithm 2 and Sec. 4.2
->   (mergeable double-ended priority queues, $O(n\log n)$ on trees); Theorem 1 (due to
->   Hochbaum) links the thresholds to the continuous problem.
-> - [H01] D. S. Hochbaum. *An efficient algorithm for image segmentation, Markov random
->   fields and related problems*. Journal of the ACM 48(4):686–701, 2001.
->   [doi:10.1145/502090.502093](https://doi.org/10.1145/502090.502093).
->
-> Everything below is the v0.4.0 README, extended with KPR where relevant.
-
 [![C++ validation](https://github.com/fabiofurini/parametric-closure-forests/actions/workflows/ci.yml/badge.svg)](https://github.com/fabiofurini/parametric-closure-forests/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -92,7 +49,6 @@ closure problem separately at each $\lambda$.
 | `hipac` | **HIPaC** | Heap-based In-tree Peel-and-Contract (in-forests only) | $O(n\log n)$ |
 | `hopac` | **HOPaC** | Heap-based Out-tree Peel-and-Contract (out-forests only) | $O(n\log n)$ |
 | `rac` | **RaC** | Rake-and-Compress / top-tree algorithm, any tree | $O(n\log n)$ |
-| `kpr` | **KPR** | Kolmogorov–Pock–Rolinek (2016) tree dynamic program for weighted $L_2$ isotonic regression, specialized to closure; any forest, $O(n)$ space ([details](#kpr-the-isotonic-regression-route)) | $O(n\log n)$ |
 | — | **FPHPF** | Fully parametric pseudoflow / HPF (Hochbaum group, v2 2025), third-party comparison baseline | $O(mn\log n)$ |
 
 `PaC`'s two moves (peel the current best final vertices, contract an arc)
@@ -101,24 +57,6 @@ lazy-heap schedule instead of balanced top-tree rounds. Every algorithm
 returns the same object: the ordered sequence of closure layers with exact
 rational thresholds, computed with exact integer/rational arithmetic
 throughout — no floating point in any decision path.
-
-### KPR: the isotonic-regression route
-
-With strictly positive weights, the threshold $\theta_v$ at which vertex $v$
-enters the optimal closure is the value of $v$ in the weighted $L_2$ isotonic
-regression $\min \sum_v (w_v x_v^2/2 - p_v x_v)$ s.t. $x_u \le x_v$ for every arc
-$(u,v)$, and the closure layers are its level sets (Hochbaum's threshold
-theorem [H01]; Theorem 1 in Kolmogorov, Pock and Rolinek, *Total variation on
-a tree*, SIAM J. Imaging Sci. 9(2):605–636, 2016,
-[doi:10.1137/15M1010257](https://doi.org/10.1137/15M1010257) [KPR16]).
-`kpr` implements their Algorithm 2 with the mergeable double-ended priority
-queues of their Sec. 4.2, specialized to precedence arcs (edge terms with one
-infinite side): one leaves-to-root pass on piecewise-linear derivative
-messages and one root-to-leaves pass, $O(n\log n)$ time and $O(n)$ space on
-any forest. Every message piece is $W(F)\,z - P(F)$ for a vertex set $F$, so
-the implementation stores integer slopes and intercepts and rational
-breakpoints and is exact, like every other algorithm here. The queues are
-pairs of leftist heaps with lazy deletion. See [`src/kpr.cpp`](src/kpr.cpp).
 
 ### HPaC's heap policy (why space is genuinely O(n))
 
@@ -169,7 +107,6 @@ cmake --build build -j
 ctest --test-dir build --output-on-failure
 
 build/pcf_solve --instance instances/mixed_tree.pcf --algorithm rac
-build/pcf_solve --instance instances/mixed_tree.pcf --algorithm kpr
 ```
 
 **Input format** (`.pcf`, one-based vertex ids — full
@@ -252,6 +189,25 @@ regeneration commands, the full campaign pipeline
 (`tools/run_official_campaigns.sh`, `tools/race_fphpf.py`,
 `tools/build_report.sh`, `tools/package_release.sh`), and the release
 contents.
+
+---
+
+## An algorithm from the literature: KPR
+
+The repository also contains **KPR** (`--algorithm kpr`), which is not an algorithm of
+the paper. It is the tree dynamic program of Kolmogorov, Pock and Rolinek, *Total
+variation on a tree* (SIAM J. Imaging Sci. 9(2):605–636, 2016,
+[doi:10.1137/15M1010257](https://doi.org/10.1137/15M1010257)), combined with Hochbaum's
+threshold theorem (J. ACM 48(4):686–701, 2001,
+[doi:10.1145/502090.502093](https://doi.org/10.1145/502090.502093)), and specialized here
+to parametric closure. It handles any forest in $O(n\log n)$ time and $O(n)$ space, with
+exact arithmetic, and it is fastest on every instance of a paired run on the official
+campaigns. It was added after release
+[v0.4.0](https://github.com/fabiofurini/parametric-closure-forests/tree/v0.4.0), the
+version cited by the paper.
+
+**→ [`docs/KPR.md`](docs/KPR.md)**: how it is derived, its similarities with and
+differences from our algorithms, and the results.
 
 ---
 
