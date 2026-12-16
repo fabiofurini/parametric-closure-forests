@@ -32,6 +32,7 @@ pcf::ClosureLayerSequence run(const pcf::Instance& instance, const std::string& 
     if (algorithm == "dhpac") return pcf::compute_dhpac(instance);
     if (algorithm == "hopac") return pcf::compute_hopac(instance);
     if (algorithm == "rac") return pcf::compute_rac(instance, rac_stats);
+    if (algorithm == "kpr") return pcf::compute_kpr(instance);
     throw std::invalid_argument("unknown algorithm: " + algorithm);
 }
 

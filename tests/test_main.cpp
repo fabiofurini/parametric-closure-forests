@@ -180,6 +180,9 @@ void test_rac_differential() {
             require(same_sequence(pac, hpac_lazy), "PaC and HPaC-Lazy differ on random forest");
             require(same_sequence(dhpac, hpac), "DHPaC and HPaC differ on random forest");
             require(same_sequence(pac, rac), "PaC and RaC differ on random forest");
+            const auto kpr = pcf::compute_kpr(instance);
+            require_well_formed(instance, kpr);
+            require(same_sequence(pac, kpr), "PaC and KPR differ on random forest");
         }
     }
 }
@@ -216,6 +219,10 @@ void test_rac_small_random_enumeration() {
         require(same_sequence(pac, hpac_eager), "PaC and HPaC-Eager differ on enumerated random forest");
         require(same_sequence(pac, hpac_lazy), "PaC and HPaC-Lazy differ on enumerated random forest");
         require(same_sequence(pac, rac), "PaC and RaC differ on enumerated random forest");
+        const auto kpr = pcf::compute_kpr(instance);
+        require_well_formed(instance, kpr);
+        require_matches_enumeration(instance, kpr);
+        require(same_sequence(pac, kpr), "PaC and KPR differ on enumerated random forest");
     }
 }
 
@@ -234,6 +241,9 @@ void test_dhpac_against_hpac() {
         require(same_sequence(dpac, hpac), "DPaC and HPaC differ on enumerated out-forest");
         require(same_sequence(dhpac, hpac), "DHPaC and HPaC differ on enumerated out-forest");
         require(same_sequence(dhpac, hopac), "DHPaC and HOPaC alias differ");
+        const auto kpr = pcf::compute_kpr(instance);
+        require_matches_enumeration(instance, kpr);
+        require(same_sequence(kpr, hpac), "KPR and HPaC differ on enumerated out-forest");
     }
     for (int n = 1; n <= 500; ++n) {
         for (int repetition = 0; repetition < 4; ++repetition) {
@@ -242,6 +252,7 @@ void test_dhpac_against_hpac() {
             const auto dhpac = pcf::compute_dhpac(instance);
             require_well_formed(instance, dhpac);
             require(same_sequence(dhpac, hpac), "DHPaC and HPaC differ on large out-forest");
+            require(same_sequence(pcf::compute_kpr(instance), hpac), "KPR and HPaC differ on large out-forest");
         }
     }
 }
@@ -261,6 +272,9 @@ void test_hipac_against_hpac() {
         require(same_sequence(dpac, hpac), "DPaC and HPaC differ on enumerated in-forest");
         require(same_sequence(dhpac, hpac), "DHPaC and HPaC differ on enumerated in-forest");
         require(same_sequence(hipac, hpac), "HIPaC and HPaC differ on enumerated in-forest");
+        const auto kpr = pcf::compute_kpr(instance);
+        require_matches_enumeration(instance, kpr);
+        require(same_sequence(kpr, hpac), "KPR and HPaC differ on enumerated in-forest");
     }
     for (int n = 1; n <= 500; ++n) {
         for (int repetition = 0; repetition < 4; ++repetition) {
@@ -269,6 +283,7 @@ void test_hipac_against_hpac() {
             const auto hipac = pcf::compute_hipac(instance);
             require_well_formed(instance, hipac);
             require(same_sequence(hipac, hpac), "HIPaC and HPaC differ on large in-forest");
+            require(same_sequence(pcf::compute_kpr(instance), hpac), "KPR and HPaC differ on large in-forest");
         }
     }
 }
@@ -313,6 +328,9 @@ void test_structured_rac_differential() {
             require(same_sequence(pac, hpac_eager), "PaC and HPaC-Eager differ on structured tree");
             require(same_sequence(pac, hpac_lazy), "PaC and HPaC-Lazy differ on structured tree");
             require(same_sequence(pac, rac), "PaC and RaC differ on structured tree");
+            const auto kpr = pcf::compute_kpr(instance);
+            require_well_formed(instance, kpr);
+            require(same_sequence(pac, kpr), "PaC and KPR differ on structured tree");
         }
     }
 }
@@ -377,6 +395,10 @@ void test_rac_exhaustive_small() {
                         require(same_sequence(pac, hpac_eager), "PaC and HPaC-Eager differ on exhaustive small forest");
                         require(same_sequence(pac, hpac_lazy), "PaC and HPaC-Lazy differ on exhaustive small forest");
                         require(same_sequence(pac, rac), "PaC and RaC differ on exhaustive small forest");
+                        const auto kpr = pcf::compute_kpr(instance);
+                        require_well_formed(instance, kpr);
+                        require_matches_enumeration(instance, kpr);
+                        require(same_sequence(pac, kpr), "PaC and KPR differ on exhaustive small forest");
                     }
                 }
             }
@@ -407,6 +429,10 @@ int main() {
         require(same_sequence(hpac, dhpac), "HPaC and DHPaC differ");
         require(same_sequence(pac, hipac), "PaC and HIPaC differ");
         require(same_sequence(pac, rac), "PaC and RaC differ");
+        const auto kpr = pcf::compute_kpr(instance);
+        require_well_formed(instance, kpr);
+        require_matches_enumeration(instance, kpr);
+        require(same_sequence(pac, kpr), "PaC and KPR differ");
         require_well_formed(instance, pac);
         require_well_formed(instance, rac);
         test_rac_exhaustive_small();

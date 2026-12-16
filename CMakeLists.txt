@@ -18,6 +18,7 @@ add_library(pcf
     src/hipac.cpp
     src/hopac.cpp
     src/rac.cpp
+    src/kpr.cpp
 )
 target_include_directories(pcf PUBLIC include PRIVATE src)
 target_compile_options(pcf PRIVATE -Wall -Wextra -Wpedantic)

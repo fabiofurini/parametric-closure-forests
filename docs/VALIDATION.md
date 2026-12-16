@@ -37,6 +37,17 @@ group; any mismatch is listed explicitly in `mismatches.csv`, never averaged
 away. Across the V3 sweep (release v0.3.0: 16,200 instances, 292,080 timed
 runs, campaigns B, C, D, E and G): zero disagreements.
 
+## KPR (added December 2026)
+
+`KPR` (`src/kpr.cpp`, the Kolmogorov–Pock–Rolinek tree dynamic program
+specialized to closure) is covered by the same oracle and differential suite
+as every other algorithm: it is checked against the enumeration oracle on
+every exhaustive small forest, on the 10,000 random forests, and on the
+enumerated in- and out-forests, and must return exactly the same sequence as
+`PaC` (random and structured forests) or `HPaC` (large in- and out-forests).
+As an internal consistency check, `compute_kpr` also verifies that every
+level set's ratio $P/W$ equals its computed threshold and throws otherwise.
+
 ## RaC-specific audit
 
 `RaC` (the rake-and-compress/top-tree algorithm) was ported from an

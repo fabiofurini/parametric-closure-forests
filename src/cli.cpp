@@ -15,7 +15,7 @@ int main(int argc, char* argv[]) {
                 if (flag == "--instance") instance_path = value;
                 else algorithm = value;
             } else {
-                throw std::invalid_argument("usage: pcf_solve --instance FILE --algorithm pac|dpac|hpac|hpac_lazy|hpac_eager|hpac_bounded|hipac|dhpac|hopac|rac");
+                throw std::invalid_argument("usage: pcf_solve --instance FILE --algorithm pac|dpac|hpac|hpac_lazy|hpac_eager|hpac_bounded|hipac|dhpac|hopac|rac|kpr");
             }
         }
         if (instance_path.empty() || algorithm.empty()) throw std::invalid_argument("missing required option");
@@ -31,6 +31,7 @@ int main(int argc, char* argv[]) {
         else if (algorithm == "dhpac") result = pcf::compute_dhpac(instance);
         else if (algorithm == "hopac") result = pcf::compute_hopac(instance);
         else if (algorithm == "rac") result = pcf::compute_rac(instance);
+        else if (algorithm == "kpr") result = pcf::compute_kpr(instance);
         else throw std::invalid_argument("unknown closure algorithm: " + algorithm);
         pcf::write_sequence(std::cout, result);
     } catch (const std::exception& error) {

@@ -49,6 +49,7 @@ closure problem separately at each $\lambda$.
 | `hipac` | **HIPaC** | Heap-based In-tree Peel-and-Contract (in-forests only) | $O(n\log n)$ |
 | `hopac` | **HOPaC** | Heap-based Out-tree Peel-and-Contract (out-forests only) | $O(n\log n)$ |
 | `rac` | **RaC** | Rake-and-Compress / top-tree algorithm, any tree | $O(n\log n)$ |
+| `kpr` | **KPR** | Kolmogorov–Pock–Rolinek (2016) tree dynamic program for weighted $L_2$ isotonic regression, specialized to closure; any forest, $O(n)$ space ([details](#kpr-the-isotonic-regression-route)) | $O(n\log n)$ |
 | — | **FPHPF** | Fully parametric pseudoflow / HPF (Hochbaum group, v2 2025), third-party comparison baseline | $O(mn\log n)$ |
 
 `PaC`'s two moves (peel the current best final vertices, contract an arc)
@@ -57,6 +58,23 @@ lazy-heap schedule instead of balanced top-tree rounds. Every algorithm
 returns the same object: the ordered sequence of closure layers with exact
 rational thresholds, computed with exact integer/rational arithmetic
 throughout — no floating point in any decision path.
+
+### KPR: the isotonic-regression route
+
+With strictly positive weights, the threshold $\theta_v$ at which vertex $v$
+enters the optimal closure is the value of $v$ in the weighted $L_2$ isotonic
+regression $\min \sum_v (w_v x_v^2/2 - p_v x_v)$ s.t. $x_u \le x_v$ for every arc
+$(u,v)$, and the closure layers are its level sets (Hochbaum's threshold
+theorem, Theorem 1 in Kolmogorov, Pock and Rolinek, *Total variation on a
+tree*, SIAM J. Imaging Sci. 2016, [arXiv:1502.07770](https://arxiv.org/abs/1502.07770)).
+`kpr` implements their Algorithm 2 with the mergeable double-ended priority
+queues of their Sec. 4.2, specialized to precedence arcs (edge terms with one
+infinite side): one leaves-to-root pass on piecewise-linear derivative
+messages and one root-to-leaves pass, $O(n\log n)$ time and $O(n)$ space on
+any forest. Every message piece is $W(F)\,z - P(F)$ for a vertex set $F$, so
+the implementation stores integer slopes and intercepts and rational
+breakpoints and is exact, like every other algorithm here. The queues are
+pairs of leftist heaps with lazy deletion. See [`src/kpr.cpp`](src/kpr.cpp).
 
 ### HPaC's heap policy (why space is genuinely O(n))
 
@@ -107,6 +125,7 @@ cmake --build build -j
 ctest --test-dir build --output-on-failure
 
 build/pcf_solve --instance instances/mixed_tree.pcf --algorithm rac
+build/pcf_solve --instance instances/mixed_tree.pcf --algorithm kpr
 ```
 
 **Input format** (`.pcf`, one-based vertex ids — full

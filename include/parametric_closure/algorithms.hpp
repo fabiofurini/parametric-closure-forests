@@ -50,5 +50,9 @@ ClosureLayerSequence compute_dhpac(const Instance& instance);
 // Specialized dual heap algorithm for out-forests, called HOPaC in the manuscript.
 ClosureLayerSequence compute_hopac(const Instance& instance);
 ClosureLayerSequence compute_rac(const Instance& instance, RaCStats* stats = nullptr);
+// Kolmogorov-Pock-Rolinek (2016) tree dynamic program for weighted L2
+// isotonic regression, specialized to parametric closure: any forest,
+// O(n log n) time, O(n) space, exact integer arithmetic. See src/kpr.cpp.
+ClosureLayerSequence compute_kpr(const Instance& instance);
 
 }  // namespace pcf
