@@ -1,9 +1,8 @@
 # Parametric Closure on Forests — Source Code, Instances & Results
 
-> **Private development branch `kpr`** (repository `parametric-closure-forests-private`,
-> shared with the co-authors only). The public repository
-> [`parametric-closure-forests`](https://github.com/fabiofurini/parametric-closure-forests)
-> is unchanged at release v0.4.0, the version cited by the paper and by arXiv:2606.22018.
+> **Development branch `kpr`.** The `main` branch of this repository is unchanged at
+> release v0.4.0, the version cited by the paper and by arXiv:2606.22018; the work below
+> lives only on this branch.
 >
 > **What this branch adds to v0.4.0** (December 2026, after the TALG desk reject, which
 > pointed to Kolmogorov–Pock–Rolinek 2016):
