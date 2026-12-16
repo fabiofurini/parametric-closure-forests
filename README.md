@@ -1,5 +1,34 @@
 # Parametric Closure on Forests — Source Code, Instances & Results
 
+> **Private development branch `kpr`** (repository `parametric-closure-forests-private`,
+> shared with the co-authors only). The public repository
+> [`parametric-closure-forests`](https://github.com/fabiofurini/parametric-closure-forests)
+> is unchanged at release v0.4.0, the version cited by the paper and by arXiv:2606.22018.
+>
+> **What this branch adds to v0.4.0** (December 2026, after the TALG desk reject, which
+> pointed to Kolmogorov–Pock–Rolinek 2016):
+>
+> - **`kpr`**: the Kolmogorov–Pock–Rolinek tree dynamic program
+>   (*Total variation on a tree*, SIAM J. Imaging Sci. 2016,
+>   [arXiv:1502.07770](https://arxiv.org/abs/1502.07770)) specialized to parametric
+>   closure: any forest, $O(n\log n)$ time, $O(n)$ space, exact integer arithmetic.
+>   Code in [`src/kpr.cpp`](src/kpr.cpp); how it works in
+>   [KPR: the isotonic-regression route](#kpr-the-isotonic-regression-route).
+> - **Tests**: KPR is checked by `pcf_tests` against the enumeration oracle and against
+>   PaC/HPaC on the same instances as every other algorithm
+>   ([`docs/VALIDATION.md`](docs/VALIDATION.md)).
+> - **Paired campaign**: [`tools/run_kpr_campaigns.sh`](tools/run_kpr_campaigns.sh) reruns
+>   campaigns B, C, D and E of the paper on seeds 0–2 (4,860 official instances, verified
+>   by sha256) with KPR in the same `pcf_benchmark` invocation as HPaC, RaC and
+>   HIPaC/HOPaC, 6 lanes on 6 P-cores. Result (16 Dec 2026): 69,552 runs, 0 failures,
+>   identical layer sequences on every instance, and **KPR is the fastest algorithm on
+>   every instance**. At $n=10^5$, HPaC/KPR ≈ 3.5, RaC/KPR ≈ 24–30 and
+>   HIPaC (or HOPaC)/KPR ≈ 1.8. The raw CSVs and the analysis are in the private paper
+>   repository (`parametric-closure-forests-paper`, folder `KPR_EXPERIMENT_2026-12-16`);
+>   rerunning the script writes them to `results/raw_kpr/` (not committed).
+>
+> Everything below is the v0.4.0 README, extended with KPR where relevant.
+
 [![C++ validation](https://github.com/fabiofurini/parametric-closure-forests/actions/workflows/ci.yml/badge.svg)](https://github.com/fabiofurini/parametric-closure-forests/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
