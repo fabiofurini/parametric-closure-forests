@@ -486,3 +486,12 @@ produced by `tools/analyze_kpr_campaign.py`. Driver: `tools/run_kpr_campaigns.sh
 snapshot: [`results/logs/kpr_env_20261216_1323.log`](../results/logs/kpr_env_20261216_1323.log).
 Single-process test up to $n=10^6$:
 [`results/raw_kpr/single_process_test/`](../results/raw_kpr/single_process_test/).
+
+## Part 4 — Beyond closure: parametric minimum cuts on mixed forests
+
+If every arc $`(u,v)`$ has a finite capacity $`c_{uv}`$ instead of being a hard precedence,
+the problem becomes a parametric minimum cut (parametric maximum flow): a precedence may be
+broken, at cost $`c_{uv}`$. KPR solves this case too, in $`O(n\log n)`$ time and $`O(n)`$
+space: the only change is that each message is clipped to $`[-c_{kq},\, c_{qk}]`$ instead
+of at $`0`$. Derivation, algorithm and an exact check against brute force:
+[**Parametric minimum cuts on mixed forests with KPR**](KPR_PARAMETRIC_FLOWS.md).
