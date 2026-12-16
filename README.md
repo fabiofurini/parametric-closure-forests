@@ -1,10 +1,10 @@
 # Parametric Closure on Forests — Source Code, Instances & Results
 
-> **Development branch `kpr`.** The `main` branch of this repository is unchanged at
-> release v0.4.0, the version cited by the paper and by arXiv:2606.22018; the work below
-> lives only on this branch.
+> **Update after release v0.4.0.** The version cited by the paper and by
+> arXiv:2606.22018 is the tagged release
+> [v0.4.0](https://github.com/fabiofurini/parametric-closure-forests/tree/v0.4.0).
 >
-> **What this branch adds to v0.4.0** (December 2026, after the TALG desk reject, which
+> **What `main` adds to v0.4.0** (December 2026, after the TALG desk reject, which
 > pointed to Kolmogorov–Pock–Rolinek 2016):
 >
 > - **`kpr`**: the Kolmogorov–Pock–Rolinek tree dynamic program [KPR16] combined with
