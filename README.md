@@ -11,7 +11,9 @@
 > - **`kpr`**: the Kolmogorov–Pock–Rolinek tree dynamic program [KPR16] combined with
 >   Hochbaum's threshold theorem [H01], specialized to parametric closure: any forest, $O(n\log n)$ time, $O(n)$ space, exact integer arithmetic.
 >   Code in [`src/kpr.cpp`](src/kpr.cpp); how it works in
->   [KPR: the isotonic-regression route](#kpr-the-isotonic-regression-route).
+>   [KPR: the isotonic-regression route](#kpr-the-isotonic-regression-route); how it is
+>   derived from [KPR16] and [H01], and how it compares with RaC, in
+>   [`docs/KPR.md`](docs/KPR.md).
 > - **Tests**: KPR is checked by `pcf_tests` against the enumeration oracle and against
 >   PaC/HPaC on the same instances as every other algorithm
 >   ([`docs/VALIDATION.md`](docs/VALIDATION.md)).
