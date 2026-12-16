@@ -1,7 +1,16 @@
-// KPR: the O(n log n) tree dynamic program of Kolmogorov, Pock and Rolinek
-// ("Total variation on a tree", SIAM J. Imaging Sci. 9(2), 2016;
-// arXiv:1502.07770, Algorithm 2 with the data structure of Sec. 4.2),
+// KPR: the O(n log n) tree dynamic program of Kolmogorov, Pock and Rolinek,
 // specialized to parametric maximum closure on a directed forest.
+//
+// References
+//   [KPR16] V. Kolmogorov, T. Pock, M. Rolinek. Total variation on a tree.
+//           SIAM J. Imaging Sci. 9(2):605-636, 2016. doi:10.1137/15M1010257,
+//           arXiv:1502.07770. Algorithm 2; data structure of Sec. 4.2.
+//   [H01]   D. S. Hochbaum. An efficient algorithm for image segmentation,
+//           Markov random fields and related problems. J. ACM 48(4):686-701,
+//           2001. doi:10.1145/502090.502093. (Threshold theorem = KPR16 Thm 1.)
+//   [DFL26] V. Dose, F. Furini, M. Locatelli. Parametric maximum closure on
+//           precedence forests. arXiv:2606.22018, 2026. (Problem, notation and
+//           closure layers as used throughout this repository.)
 //
 // Reduction (KPR Theorem 1, due to Hochbaum). With strictly positive weights
 // the vertex thresholds theta_v -- the largest lambda at which v belongs to

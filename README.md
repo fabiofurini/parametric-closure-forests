@@ -8,10 +8,8 @@
 > **What this branch adds to v0.4.0** (December 2026, after the TALG desk reject, which
 > pointed to Kolmogorov–Pock–Rolinek 2016):
 >
-> - **`kpr`**: the Kolmogorov–Pock–Rolinek tree dynamic program
->   (*Total variation on a tree*, SIAM J. Imaging Sci. 2016,
->   [arXiv:1502.07770](https://arxiv.org/abs/1502.07770)) specialized to parametric
->   closure: any forest, $O(n\log n)$ time, $O(n)$ space, exact integer arithmetic.
+> - **`kpr`**: the Kolmogorov–Pock–Rolinek tree dynamic program [KPR16] combined with
+>   Hochbaum's threshold theorem [H01], specialized to parametric closure: any forest, $O(n\log n)$ time, $O(n)$ space, exact integer arithmetic.
 >   Code in [`src/kpr.cpp`](src/kpr.cpp); how it works in
 >   [KPR: the isotonic-regression route](#kpr-the-isotonic-regression-route).
 > - **Tests**: KPR is checked by `pcf_tests` against the enumeration oracle and against
@@ -26,6 +24,21 @@
 >   HIPaC (or HOPaC)/KPR ≈ 1.8. The raw CSVs and the analysis are in the private paper
 >   repository (`parametric-closure-forests-paper`, folder `KPR_EXPERIMENT_2026-12-16`);
 >   rerunning the script writes them to `results/raw_kpr/` (not committed).
+>
+> **References**
+>
+> - [DFL26] V. Dose, F. Furini, M. Locatelli. *Parametric maximum closure on precedence
+>   forests*. [arXiv:2606.22018](https://arxiv.org/abs/2606.22018), 2026 (desk-rejected by
+>   ACM TALG, TALG-2026-0145, 16 Dec 2026).
+> - [KPR16] V. Kolmogorov, T. Pock, M. Rolinek. *Total variation on a tree*. SIAM Journal
+>   on Imaging Sciences 9(2):605–636, 2016.
+>   [doi:10.1137/15M1010257](https://doi.org/10.1137/15M1010257),
+>   [arXiv:1502.07770](https://arxiv.org/abs/1502.07770). Algorithm 2 and Sec. 4.2
+>   (mergeable double-ended priority queues, $O(n\log n)$ on trees); Theorem 1 (due to
+>   Hochbaum) links the thresholds to the continuous problem.
+> - [H01] D. S. Hochbaum. *An efficient algorithm for image segmentation, Markov random
+>   fields and related problems*. Journal of the ACM 48(4):686–701, 2001.
+>   [doi:10.1145/502090.502093](https://doi.org/10.1145/502090.502093).
 >
 > Everything below is the v0.4.0 README, extended with KPR where relevant.
 
@@ -94,8 +107,9 @@ With strictly positive weights, the threshold $\theta_v$ at which vertex $v$
 enters the optimal closure is the value of $v$ in the weighted $L_2$ isotonic
 regression $\min \sum_v (w_v x_v^2/2 - p_v x_v)$ s.t. $x_u \le x_v$ for every arc
 $(u,v)$, and the closure layers are its level sets (Hochbaum's threshold
-theorem, Theorem 1 in Kolmogorov, Pock and Rolinek, *Total variation on a
-tree*, SIAM J. Imaging Sci. 2016, [arXiv:1502.07770](https://arxiv.org/abs/1502.07770)).
+theorem [H01]; Theorem 1 in Kolmogorov, Pock and Rolinek, *Total variation on
+a tree*, SIAM J. Imaging Sci. 9(2):605–636, 2016,
+[doi:10.1137/15M1010257](https://doi.org/10.1137/15M1010257) [KPR16]).
 `kpr` implements their Algorithm 2 with the mergeable double-ended priority
 queues of their Sec. 4.2, specialized to precedence arcs (edge terms with one
 infinite side): one leaves-to-root pass on piecewise-linear derivative
