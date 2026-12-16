@@ -46,11 +46,13 @@ Advances in Computing Research 5:47–72, 1989.
 ### Step 1. Thresholds are the solution of a convex problem (threshold theorem)
 
 For every vertex $v$ let $\theta_v$ be the threshold of $v$, i.e. the ratio $P/W$ of the
-closure layer that contains $v$ [DFL26]. Consider the weighted $L_2$ isotonic regression
+closure layer that contains $v$ [DFL26]. Consider the weighted $L_2$ isotonic regression, which we call (IR):
 
 ```math
-\min_{x\in\mathbb{R}^V} \sum_v \Big(\tfrac12 w_v x_v^2 - p_v x_v\Big)
-\quad\text{s.t.}\quad x_u\le x_v \quad \forall (u,v)\in A. \tag{IR}
+\begin{aligned}
+\min_{x\in\mathbb{R}^V} \quad & \sum_{v\in V} \left(\frac{1}{2}\, w_v x_v^2 - p_v x_v\right) \\
+\text{s.t.} \quad & x_u \le x_v \qquad \forall\, (u,v)\in A.
+\end{aligned}
 ```
 
 Its objective is strictly convex ($w_v>0$), so it has a unique minimizer $x^\star$.
