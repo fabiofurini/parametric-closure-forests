@@ -94,13 +94,17 @@ leaves to the root, then fixes the variables from the root to the leaves. With
 $g_k(z)=f_k'(z)=w_kz-p_k$, the forward pass computes, for every vertex $k$:
 
 ```math
-\hat m_k(z) = g_k(z) + \sum_{c \in \mathrm{ch}(k)} m_c(z),\qquad
-m_k = \operatorname{clip}_{[w^-,w^+]}(\hat m_k).
+\hat{m}_k(z) = g_k(z) + \sum_{c \in C(k)} m_c(z)
 ```
 
-Here $\mathrm{ch}(k)$ is the set of children of $k$.
+```math
+m_k(z) = \min\left( \max\left( \hat{m}_k(z),\, w^- \right),\, w^+ \right)
+```
 
-The backward pass then sets $`x_k=\operatorname{clip}_{[\lambda^-_k,\lambda^+_k]}(x_{\text{parent}})`$,
+Here $C(k)$ is the set of children of $k$, and $m_k$ is $\hat m_k$ clipped to the interval
+$[w^-,w^+]$ of the edge between $k$ and its parent.
+
+The backward pass then sets $`x_k=\min(\max(x_{\text{parent}},\lambda^-_k),\lambda^+_k)`$, i.e. $`x_{\text{parent}}`$ clipped to $`[\lambda^-_k,\lambda^+_k]`$,
 where $\lambda^\pm_k$ are the points where $\hat m_k$ crosses $w^\pm$.
 
 With our edge terms, one side of the clip is infinite and the other is $0$. Let $\ell_k$ be
