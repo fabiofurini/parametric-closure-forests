@@ -128,11 +128,8 @@ lane_d_star() {
   run 6 instances/kpr_d_star_small hpac,rac,kpr 3 kpr_campaign_d_star 3 small
   run 6 instances/kpr_d_star_large rac,kpr 3 kpr_campaign_d_star 3 large
 }
-# On in-/out-forests the comparison that matters is KPR against the
-# specialized O(n log n) algorithms; HPaC and RaC are compared with KPR on
-# general forests in campaigns B, C and D.
-lane_e_in()  { run 8  instances/kpr_e_in  hipac,kpr 3 kpr_campaign_e_in 4; }
-lane_e_out() { run 10 instances/kpr_e_out hopac,kpr 3 kpr_campaign_e_out 4; }
+lane_e_in()  { run 8  instances/kpr_e_in  hpac,hipac,rac,kpr 3 kpr_campaign_e_in 4; }
+lane_e_out() { run 10 instances/kpr_e_out hpac,hopac,rac,kpr 3 kpr_campaign_e_out 4; }
 
 LANES=(b_dpath_dbinary c_low c_high d_star e_in e_out)
 
