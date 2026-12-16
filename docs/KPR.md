@@ -476,9 +476,13 @@ In every table:
 - **Against HIPaC and HOPaC**, the specialized $O(n\log n)$ algorithms on in- and
   out-forests, KPR is 1.3–1.9× faster.
 - **Memory** is not separated by algorithm in this campaign, because all algorithms run in
-  one process. In a separate test up to $n=10^6$ with one process per algorithm, peak
-  memory was 0.25 GB for KPR, 0.34 GB for HPaC and 2.2 GB for RaC.
+  one process. In a [separate test](../results/raw_kpr/single_process_test/) up to
+  $n=10^6$ with one process per algorithm, peak memory was 0.25 GB for KPR, 0.34 GB for
+  HPaC and 2.2 GB for RaC.
 
 Raw data: [`results/raw_kpr/`](../results/raw_kpr/) (one row per instance, algorithm and
 repetition). Summary: [`results/raw_kpr/summary.txt`](../results/raw_kpr/summary.txt),
-produced by `tools/analyze_kpr_campaign.py`.
+produced by `tools/analyze_kpr_campaign.py`. Driver: `tools/run_kpr_campaigns.sh`; machine
+snapshot: [`results/logs/kpr_env_20261216_1323.log`](../results/logs/kpr_env_20261216_1323.log).
+Single-process test up to $n=10^6$:
+[`results/raw_kpr/single_process_test/`](../results/raw_kpr/single_process_test/).
