@@ -198,6 +198,23 @@ with a way to skip ancestors that have a single outgoing arc, might remove the e
 ancestor visits. That is the step still missing for a Peel-and-Contract algorithm that
 beats KPR on every mixed forest.
 
+**Update (17 December 2026, evening, under review).** A separate research note gives a
+different answer to the asymptotic part of the question:
+- **Static priorities.** For an arc e = (u, v), let α<sub>e</sub> be the optimal value at u
+  after deleting e alone. These priorities never change during PaC, and PaC contracts e
+  exactly at α<sub>e</sub>. With all α<sub>e</sub> known, PaC runs with one sorted arc list,
+  a sink heap and union-find: no key updates and no ancestor visits.
+- **Preprocessing.** All α<sub>e</sub> (and the head values β<sub>e</sub>) are computed in
+  O(n log n) operations and O(n log n) memory:
+  - an upward pass with the derivative recurrence of [KPR16];
+  - a downward pass on persistent segment trees, where each arc needs one splice.
+- **Checks.** The note reports 270,498 instances checked exactly, with no discrepancy.
+- **Speed.** In the author's 35 local runs KPR was always faster (4.4× on mixed forests
+  with n = 10⁵).
+
+The proof and the code are not yet part of this repository. They are being read
+independently before any claim is made.
+
 ## 6. Correctness checks
 
 - The full `pcf_tests` suite:
