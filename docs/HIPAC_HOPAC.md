@@ -12,7 +12,7 @@ changed, how it was checked, and how the new codes compare with v0.4.0 and with
 |---|---|---|---|
 | HIPaC / HOPaC | Θ(n²) time and memory on adversarial inputs | O(n log n), same greedy choices | **1.8× / 1.6× faster** (E) |
 | HIPaC-local / HOPaC-local (new) | – | same contractions, selected bottom-up | **3.2× / 2.6× faster** (E); 2.6× / 4.2× at n = 2·10⁶ (Section 9) |
-| HPaC | Θ(n²) visits on stars; large constants | same greedy choices, 1.4–1.9× faster than v0.4.0 | 1.4–2× slower on mixed forests |
+| HPaC | Θ(n²) visits on stars; large constants | same greedy choices, 1.4–1.9× faster than v0.4.0 (3.4× on stars) | 1.4–2× slower on mixed forests |
 | HPaC-PD (new) | – | primal-dual local rule plus HPaC steps | **1.4× faster on stars**; 1.3–2× slower on the other mixed forests |
 
 All codes return the same closure layers as KPR on every instance tested (Section 6). The
@@ -292,7 +292,7 @@ Every algorithm returns the same layers as KPR on every instance. No run failed 
 | C mixed forests | 2400 | 24.38 ms | HPaC 48.84 ms (×2.00, 157/2400); HPaC-PD 48.13 ms (×1.97, 26/2400) | 1.93 |
 | D paths | 600 | 1.37 ms | HPaC 2.05 ms (×1.50, 4/600); HPaC-PD 1.86 ms (×1.36, 4/600) | 1.43 |
 | D binary trees | 600 | 1.80 ms | HPaC 3.03 ms (×1.68, 2/600); HPaC-PD 2.82 ms (×1.56, 2/600) | 1.49 |
-| D stars | 600 | 1.78 ms | HPaC 29.10 ms (×38.44, 0/480); HPaC-PD 1.30 ms (×0.73, 587/600) | – |
+| D stars | 600 | 1.78 ms | HPaC 29.10 ms (×38.44, 0/480); HPaC-PD 1.30 ms (×0.73, 587/600) | 3.37 (n ≤ 20,000) |
 
 - **In- and out-forests (E).**
   - HIPaC and HOPaC beat KPR on 4,792 and 4,787 of 4,800 instances: 1.8× and 1.6× faster
@@ -302,11 +302,12 @@ Every algorithm returns the same layers as KPR on every instance. No run failed 
   - The new HIPaC/HOPaC are about 3× faster than v0.4.0 on these random forests. The
     adversarial cases of Section 7 are worse for v0.4.0.
 - **Mixed forests (B, C, D path and binary).**
-  - The new HPaC is 1.4–1.9× faster than v0.4.0.
+  - The new HPaC is 1.4–1.9× faster than v0.4.0 (3.4× on stars).
   - HPaC is still 1.4–2× slower than KPR, and HPaC-PD 1.3–2× slower. The gap grows with n.
   - The cause is the ancestor visits of the wing updates (Sections 4–5).
 - **Stars (D).** HPaC-PD beats KPR on 587 of 600 instances, and it runs at all sizes up to
-  n = 100,000. HPaC is quadratic there and was run only up to n = 20,000.
+  n = 100,000. HPaC is quadratic there and was run only up to n = 20,000: 3.4× faster
+  than v0.4.0, but 382× slower than KPR at n = 20,000.
 
 ### E in-forests: HIPaC, HIPaC-local, KPR, HIPaC v0.4.0
 
@@ -428,21 +429,20 @@ Every algorithm returns the same layers as KPR on every instance. No run failed 
 
 | n | inst | KPR | HPaC | HPaC-PD | HPaC v0.4.0 | HPaC/KPR | HPaC-PD/KPR | v0.4.0/HPaC | HPaC < KPR | HPaC-PD < KPR |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 100 | 60 | 0.036 | 0.179 | 0.030 | – | 5.05 | 0.84 | – | 0/60 | 53/60 |
-| 200 | 60 | 0.081 | 0.511 | 0.059 | – | 6.31 | 0.73 | – | 0/60 | 57/60 |
-| 500 | 60 | 0.240 | 2.80 | 0.155 | – | 11.64 | 0.65 | – | 0/60 | 60/60 |
-| 1,000 | 60 | 0.522 | 15.09 | 0.351 | – | 28.90 | 0.67 | – | 0/60 | 60/60 |
-| 2,000 | 60 | 1.11 | 50.05 | 0.725 | – | 44.99 | 0.65 | – | 0/60 | 60/60 |
-| 5,000 | 60 | 3.00 | 306 | 2.02 | – | 102.00 | 0.67 | – | 0/60 | 60/60 |
-| 10,000 | 60 | 6.47 | 1642 | 4.45 | – | 253.61 | 0.69 | – | 0/60 | 60/60 |
-| 20,000 | 60 | 13.81 | 5281 | 9.97 | – | 382.43 | 0.72 | – | 0/60 | 60/60 |
+| 100 | 60 | 0.036 | 0.179 | 0.030 | 0.401 | 5.05 | 0.84 | 2.24 | 0/60 | 53/60 |
+| 200 | 60 | 0.081 | 0.511 | 0.059 | 1.62 | 6.31 | 0.73 | 3.18 | 0/60 | 57/60 |
+| 500 | 60 | 0.240 | 2.80 | 0.155 | 10.72 | 11.64 | 0.65 | 3.84 | 0/60 | 60/60 |
+| 1,000 | 60 | 0.522 | 15.09 | 0.351 | 46.69 | 28.90 | 0.67 | 3.09 | 0/60 | 60/60 |
+| 2,000 | 60 | 1.11 | 50.05 | 0.725 | 193 | 44.99 | 0.65 | 3.86 | 0/60 | 60/60 |
+| 5,000 | 60 | 3.00 | 306 | 2.02 | 1252 | 102.00 | 0.67 | 4.09 | 0/60 | 60/60 |
+| 10,000 | 60 | 6.47 | 1642 | 4.45 | 5246 | 253.61 | 0.69 | 3.20 | 0/60 | 60/60 |
+| 20,000 | 60 | 13.81 | 5281 | 9.97 | 20630 | 382.43 | 0.72 | 3.91 | 0/60 | 60/60 |
 | 50,000 | 60 | 37.55 | – | 30.48 | – | – | 0.81 | – | – | 60/60 |
 | 100,000 | 60 | 81.03 | – | 71.10 | – | – | 0.88 | – | – | 57/60 |
-| all | 600 | 1.78 | 29.10 | 1.30 | – | 38.44 | 0.73 | – | 0/480 | 587/600 |
+| all | 600 | 1.78 | 29.10 | 1.30 | 98.04 | 38.44 | 0.73 | 3.37 | 0/480 | 587/600 |
 
-On stars the v0.4.0 HPaC lane (n ≤ 20,000) was still running when these tables were
-produced. Its column will be filled in when it ends. In the official campaign D it took
-28.4 s at n = 20,000, against 12.6 ms for KPR ([KPR.md](KPR.md)).
+On stars the new HPaC is 3.4× faster than v0.4.0 overall (5.3 s against 20.6 s at
+n = 20,000), but both are quadratic. HPaC-PD needs 10 ms there.
 
 ## 9. Scaling beyond the official sizes
 

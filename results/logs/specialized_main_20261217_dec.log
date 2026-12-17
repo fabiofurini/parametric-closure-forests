@@ -1,0 +1,30 @@
+date_utc=2026-12-17T15:40:47Z
+git_commit=82b3e68bc46d605258cfcf89fc33c7a1ac82a2d2
+git_status=0 modified tracked files (must be 0)
+old_binary=/tmp/claude-1000/s/643031207025/scratchpad/old_build/build/pcf_benchmark
+Linux canarino 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 GNU/Linux
+model name	: Intel(R) Core(TM) i5-14500T
+MemTotal:       15523424 kB
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+powersave
+pcf tests passed
+manifest ok: campaign_e_in
+manifest ok: campaign_e_out
+manifest ok: campaign_b
+manifest ok: campaign_c
+manifest ok: campaign_d_path
+manifest ok: campaign_d_binary
+manifest ok: campaign_d_star
+star subset (n <= 20000): 480 instances
+lane e_in: pid 285311
+lane e_out: pid 285312
+lane old_e: pid 285313
+lane old_hpac: pid 285314
+lane bc: pid 285316
+lane d: pid 285318
+lane e_in: OK
+lane e_out: OK
+lane old_e: OK
+lane old_hpac: OK
+lane bc: OK
+lane d: OK
