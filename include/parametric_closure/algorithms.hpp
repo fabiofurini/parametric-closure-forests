@@ -44,6 +44,10 @@ ClosureLayerSequence compute_hpac_eager(const Instance& instance);
 // Alias of compute_hpac, kept so existing callers and scripts keep working.
 ClosureLayerSequence compute_hpac_bounded(const Instance& instance);
 ClosureLayerSequence compute_hipac(const Instance& instance);
+// HPaC with the primal-dual local rule: HIPaC/HOPaC steps on the global
+// maximum/minimum block when they apply, one HPaC step otherwise, closure
+// sums kept only while needed. Same layers as HPaC. See src/hpac_pd.cpp.
+ClosureLayerSequence compute_hpac_pd(const Instance& instance);
 // Dual heap-based PaC for a general directed forest; same bounded-rebuild
 // heap policy as the official HPaC.
 ClosureLayerSequence compute_dhpac(const Instance& instance);

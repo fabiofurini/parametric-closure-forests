@@ -16,6 +16,7 @@ add_library(pcf
     src/hpac_bounded.cpp
     src/dhpac.cpp
     src/hipac.cpp
+    src/hpac_pd.cpp
     src/hopac.cpp
     src/rac.cpp
     src/kpr.cpp

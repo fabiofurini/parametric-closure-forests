@@ -176,6 +176,9 @@ void test_rac_differential() {
             require_well_formed(instance, rac);
             require(same_sequence(pac, dpac), "PaC and DPaC differ on random forest");
             require(same_sequence(pac, hpac), "PaC and HPaC differ on random forest");
+            const auto hpac_pd = pcf::compute_hpac_pd(instance);
+            require_well_formed(instance, hpac_pd);
+            require(same_sequence(pac, hpac_pd), "PaC and HPaC-PD differ on random forest");
             require(same_sequence(pac, hpac_eager), "PaC and HPaC-Eager differ on random forest");
             require(same_sequence(pac, hpac_lazy), "PaC and HPaC-Lazy differ on random forest");
             require(same_sequence(dhpac, hpac), "DHPaC and HPaC differ on random forest");
@@ -210,6 +213,10 @@ void test_rac_small_random_enumeration() {
         require_matches_enumeration(instance, dpac);
         require_matches_enumeration(instance, hpac);
         require_matches_enumeration(instance, hpac_eager);
+        const auto hpac_pd = pcf::compute_hpac_pd(instance);
+        require_well_formed(instance, hpac_pd);
+        require_matches_enumeration(instance, hpac_pd);
+        require(same_sequence(hpac_pd, hpac), "HPaC-PD and HPaC differ on enumerated forest");
         require_matches_enumeration(instance, hpac_lazy);
         require_matches_enumeration(instance, dhpac);
         require_matches_enumeration(instance, rac);
