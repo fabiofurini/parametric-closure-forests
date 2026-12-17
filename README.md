@@ -44,10 +44,13 @@ closure problem separately at each $\lambda$.
 |---|---|---|---|
 | `pac` | **PaC** | Peel-and-Contract — direct-scan reference algorithm, arbitrary forest orientation | $O(n^2)$ |
 | `dpac` | **DPaC** | Dual of `pac` (increasing ratio order) | $O(n^2)$ |
-| `hpac` | **HPaC** | Heap-based Peel-and-Contract | $O(n^2\log n)$ worst case, $O(n\log n)$ typical |
+| `hpac` | **HPaC** | Heap-based Peel-and-Contract; constants reduced in December 2026, see [`docs/HIPAC_HOPAC.md`](docs/HIPAC_HOPAC.md) | $O(n^2\log n)$ worst case, $O(n\log n)$ typical |
+| `hpac_pd` | **HPaC-PD** | HPaC with the primal-dual local rule (December 2026): HIPaC/HOPaC steps on the extreme blocks when they apply, HPaC steps otherwise; $O(n\log n)$ on stars, see [`docs/HIPAC_HOPAC.md`](docs/HIPAC_HOPAC.md) | as `hpac` |
 | `dhpac` | **DHPaC** | Dual of `hpac` | as `hpac` |
 | `hipac` | **HIPaC** | Heap-based In-tree Peel-and-Contract (in-forests only); data structures rewritten in December 2026, see [`docs/HIPAC_HOPAC.md`](docs/HIPAC_HOPAC.md) | $O(n\log n)$ |
+| `hipac_local` | **HIPaC-local** | HIPaC's contractions selected bottom-up with per-subtree heaps (Pardalos–Xue order), December 2026 | $O(n\log n)$ |
 | `hopac` | **HOPaC** | Heap-based Out-tree Peel-and-Contract (out-forests only); data structures rewritten in December 2026, see [`docs/HIPAC_HOPAC.md`](docs/HIPAC_HOPAC.md) | $O(n\log n)$ |
+| `hopac_local` | **HOPaC-local** | Dual of `hipac_local` | $O(n\log n)$ |
 | `rac` | **RaC** | Rake-and-Compress / top-tree algorithm, any tree | $O(n\log n)$ |
 | — | **FPHPF** | Fully parametric pseudoflow / HPF (Hochbaum group, v2 2025), third-party comparison baseline | $O(mn\log n)$ |
 
@@ -55,8 +58,11 @@ closure problem separately at each $\lambda$.
 are the same pair as `RaC`'s own rake/compress, under a direct-scan or
 lazy-heap schedule instead of balanced top-tree rounds. Every algorithm
 returns the same object: the ordered sequence of closure layers with exact
-rational thresholds, computed with exact integer/rational arithmetic
-throughout — no floating point in any decision path.
+rational thresholds, computed with exact integer/rational arithmetic. Every
+decision is exact. The December 2026 codes (`hipac`, `hopac`, their `_local`
+versions, `hpac`, `hpac_pd`) first compare two ratios as doubles, but they
+trust the doubles only when these differ beyond their proven rounding error;
+otherwise they use the exact 128-bit comparison.
 
 ### HPaC's heap policy (why space is genuinely O(n))
 
@@ -160,7 +166,7 @@ Each topic has its own page:
 | [`docs/EXPERIMENTAL_PROTOCOL.md`](docs/EXPERIMENTAL_PROTOCOL.md) | Measurement protocol, statistics, and the official campaign design (A–E, G) |
 | [`docs/RAC_SPECIFICATION.md`](docs/RAC_SPECIFICATION.md) | `RaC`'s implementation contract, frozen against the manuscript |
 | [`docs/RAC_AUDIT.md`](docs/RAC_AUDIT.md) | Line-by-line audit of the ported `RaC` source against that contract |
-| [`docs/HIPAC_HOPAC.md`](docs/HIPAC_HOPAC.md) | The December 2026 HIPaC/HOPaC data structures (O(n log n), same greedy choices): the v0.4.0 quadratic cases, checks, adversarial tests and the campaign on the official instances |
+| [`docs/HIPAC_HOPAC.md`](docs/HIPAC_HOPAC.md) | The December 2026 implementations of HIPaC/HOPaC (and their local versions), HPaC and HPaC-PD: what was slow in v0.4.0, what changed, the checks, and the campaign on the official instances against v0.4.0 and KPR |
 | [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) | Regenerating instances, rebuilding tables, the clean-clone independence checklist, release contents |
 | [`docs/report/`](docs/report/) | The full computational report, one page per section: results, tables, plots and the reading of each figure |
 

@@ -331,6 +331,11 @@ Summary at the largest size of each campaign:
 | E in-forests | 100,000 | 67 ms | 279 ms (×4.1) | 1.85 s (×27.5) | HIPaC 122 ms (×1.8) |
 | E out-forests | 100,000 | 76 ms | 275 ms (×3.6) | 1.79 s (×23.4) | HOPaC 142 ms (×1.9) |
 
+> **Update (December 2026).** The HIPaC, HOPaC and HPaC figures on this page are those of
+> the v0.4.0 implementations. They have since been rewritten, with the same greedy choices.
+> HIPaC and HOPaC are now faster than KPR, and HPaC-PD is faster than KPR on stars. See
+> [`HIPAC_HOPAC.md`](HIPAC_HOPAC.md).
+
 ### How it goes as $n$ grows
 
 In every table:
@@ -474,7 +479,9 @@ In every table:
   small instances and 10–30× faster at $n=10^5$. RaC's explicit envelopes cost a large
   constant (see Part 2a).
 - **Against HIPaC and HOPaC**, the specialized $O(n\log n)$ algorithms on in- and
-  out-forests, KPR is 1.3–1.9× faster.
+  out-forests, KPR is 1.3–1.9× faster than their v0.4.0 implementations. The gap came from
+  those implementations; the December 2026 ones are faster than KPR (see
+  [`HIPAC_HOPAC.md`](HIPAC_HOPAC.md)).
 - **Memory** is not separated by algorithm in this campaign, because all algorithms run in
   one process. In a [separate test](../results/raw_kpr/single_process_test/) up to
   $n=10^6$ with one process per algorithm, peak memory was 0.25 GB for KPR, 0.34 GB for

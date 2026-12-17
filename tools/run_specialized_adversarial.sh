@@ -1,6 +1,6 @@
 #!/bin/bash
 # Adversarial test of HIPaC/HOPaC: v0.4.0 data structures vs the December 2026
-# ones vs KPR, one process per algorithm (so peak RSS is per algorithm).
+# ones (global and local selection) vs KPR, one process per algorithm (so peak RSS is per algorithm).
 #
 # Usage: tools/run_specialized_adversarial.sh <old-pcf_benchmark> <core> [sizes]
 #   <old-pcf_benchmark>  a pcf_benchmark built from the commit before the change
@@ -20,7 +20,7 @@ out=$OUTDIR/adversarial.csv; fail=$OUTDIR/adversarial.failures.txt
 rm -f "$out" "$fail"; first=1
 for f in $(ls "$INST"/*.pcf | sort -t_ -k3 -V); do
   case $f in *_in_*) alg=hipac;; *) alg=hopac;; esac
-  for run in "old:$OLD:$alg" "new:$NEW:$alg" "new:$NEW:kpr"; do
+  for run in "old:$OLD:$alg" "new:$NEW:$alg" "new:$NEW:${alg}_local" "new:$NEW:kpr"; do
     IFS=: read -r ver bin a <<< "$run"
     res=$(timeout 600 taskset -c "$CORE" "$bin" --instance "$f" --algorithms "$a" \
             --repetitions 3 --campaign-id specialized_adversarial 2>&1)
