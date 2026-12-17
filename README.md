@@ -46,8 +46,8 @@ closure problem separately at each $\lambda$.
 | `dpac` | **DPaC** | Dual of `pac` (increasing ratio order) | $O(n^2)$ |
 | `hpac` | **HPaC** | Heap-based Peel-and-Contract | $O(n^2\log n)$ worst case, $O(n\log n)$ typical |
 | `dhpac` | **DHPaC** | Dual of `hpac` | as `hpac` |
-| `hipac` | **HIPaC** | Heap-based In-tree Peel-and-Contract (in-forests only) | $O(n\log n)$ |
-| `hopac` | **HOPaC** | Heap-based Out-tree Peel-and-Contract (out-forests only) | $O(n\log n)$ |
+| `hipac` | **HIPaC** | Heap-based In-tree Peel-and-Contract (in-forests only); data structures rewritten in December 2026, see [`docs/HIPAC_HOPAC.md`](docs/HIPAC_HOPAC.md) | $O(n\log n)$ |
+| `hopac` | **HOPaC** | Heap-based Out-tree Peel-and-Contract (out-forests only); data structures rewritten in December 2026, see [`docs/HIPAC_HOPAC.md`](docs/HIPAC_HOPAC.md) | $O(n\log n)$ |
 | `rac` | **RaC** | Rake-and-Compress / top-tree algorithm, any tree | $O(n\log n)$ |
 | — | **FPHPF** | Fully parametric pseudoflow / HPF (Hochbaum group, v2 2025), third-party comparison baseline | $O(mn\log n)$ |
 
@@ -160,6 +160,7 @@ Each topic has its own page:
 | [`docs/EXPERIMENTAL_PROTOCOL.md`](docs/EXPERIMENTAL_PROTOCOL.md) | Measurement protocol, statistics, and the official campaign design (A–E, G) |
 | [`docs/RAC_SPECIFICATION.md`](docs/RAC_SPECIFICATION.md) | `RaC`'s implementation contract, frozen against the manuscript |
 | [`docs/RAC_AUDIT.md`](docs/RAC_AUDIT.md) | Line-by-line audit of the ported `RaC` source against that contract |
+| [`docs/HIPAC_HOPAC.md`](docs/HIPAC_HOPAC.md) | The December 2026 HIPaC/HOPaC data structures (O(n log n), same greedy choices): the v0.4.0 quadratic cases, checks, adversarial tests and the campaign on the official instances |
 | [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) | Regenerating instances, rebuilding tables, the clean-clone independence checklist, release contents |
 | [`docs/report/`](docs/report/) | The full computational report, one page per section: results, tables, plots and the reading of each figure |
 
