@@ -22,8 +22,12 @@ v0.4.0 release cited in the paper is not modified; the new codes are in `main`.
 
 HIPaC repeatedly takes the block of maximum ratio P/W. If the block has no live successor
 it is peeled as a closure layer; otherwise it is contracted into the block of its
-successor. HOPaC is the dual (minimum ratio, predecessor). In v0.4.0 every contraction of
-a block u into a block v did two things whose cost is not bounded by the heap operations:
+successor. HOPaC is the dual (minimum ratio, predecessor). For L2 isotonic regression on a
+rooted tree this is the minimum violator algorithm of Thompson [Tho62, §6, Theorem 6]: the
+vertex of globally minimum value is pooled with its parent, or fixed if it is the root.
+[PX99] reports it as O(n²); with a heap and the representation of Section 2 it is
+O(n log n), as for Horn's rule in scheduling [Hor72]. In v0.4.0 every contraction of a
+block u into a block v did two things whose cost is not bounded by the heap operations:
 
 1. **It copied the member vector of u into v.** On a path contracted from one end (path
    0 → 1 → … → n−1, profits 2n, …, n+1, unit weights) this copies 1 + 2 + … + (n−1)
@@ -75,9 +79,10 @@ globally maximum ratio. The global maximum is not needed.
 
 Any order of contractions gives the same layers, as long as every contraction merges two
 blocks that lie in the same level set of θ. HIPaC ensures this by always taking the global
-maximum. The bottom-up order below ensures it too: it is the algorithm of Pardalos and Xue
-for L2 isotonic regression on rooted trees [PX99], which follows the selection rule of
-Thompson (1962) [Sto13]. At a vertex v it merges, among the open blocks below v, the one
+maximum. The bottom-up order below ensures it too: it is algorithm IRT-BIN of Pardalos and
+Xue for L2 isotonic regression on rooted trees with positive weights [PX99, Fig. 2 and
+Theorem 3.1], which they introduce to improve on Thompson's O(n²) global rule. At a vertex
+v it merges, among the open blocks below v, the one
 of largest ratio into the block of v, while that ratio is larger than the ratio of v's
 block. For an in-forest the tree is rooted at the vertices without successor and
 θ<sub>child</sub> ≤ θ<sub>parent</sub>. An out-forest is the dual: roots without
@@ -94,8 +99,8 @@ are also checked against HIPaC, HOPaC, HPaC and KPR on every instance (Section 6
 
 Cost: O(n log n) time, O(n) space. Most heaps are small, so the work stays in cache, while
 HIPaC and KPR touch one global structure of size n at every step. This order of
-selection is the one of Thompson (1962) and Pardalos and Xue (1999) for isotonic
-regression on rooted trees [PX99, Sto13]. The contraction rule is that of HIPaC/HOPaC.
+selection is the one of Pardalos and Xue [PX99], who use binomial heaps; here they are
+pairing heaps. The contraction rule is that of HIPaC/HOPaC.
 
 ## 4. HPaC: why it was slow, and the constant-factor fixes
 
@@ -150,6 +155,16 @@ of a forest):
 the arcs into m and the arc m → y constrain it) and would reduce the objective, unless
 θ<sub>m</sub> = r<sub>m</sub>. In that case θ<sub>y</sub> ≤ r<sub>m</sub> = θ<sub>m</sub>
 forces equality. The dual is symmetric.
+
+*Literature.* On a rooted tree, where every vertex has at most one predecessor, the dual
+fact is Theorem 6 of Thompson [Tho62]. For general partial orders, the Min-Max algorithm
+of Lee [Lee83] starts from the block of minimum average. That block is a solution block if
+it has no predecessor; otherwise it is pooled with the predecessor of largest average, and
+the union may have to be split again. With a single predecessor no split is needed, which
+is the dual rule above. HPaC-PD applies both facts on mixed forests and falls back on
+HPaC steps when both are blocked. Note that "primal" and "dual" here mean the maximum and
+minimum side, not primal and dual feasibility in the sense of active set methods
+[BC90].
 
 These are the rules of HIPaC and HOPaC, applied to the global extreme blocks of a mixed
 forest. They need no closure sums: two indexed heaps on the blocks (maximum and minimum
@@ -463,9 +478,16 @@ same instance. The layers are identical for all algorithms.
 - [PX99] P. M. Pardalos, G. Xue. *Algorithms for a class of isotonic regression problems.*
   Algorithmica 23:211–222, 1999.
   [doi:10.1007/PL00009258](https://doi.org/10.1007/PL00009258).
-- [Sto13] Q. F. Stout. *Isotonic regression via partitioning.* Algorithmica 66:93–112,
-  2013. [doi:10.1007/s00453-012-9628-4](https://doi.org/10.1007/s00453-012-9628-4).
-  Describes Thompson's (1962) rule for rooted trees.
+- [Tho62] W. A. Thompson Jr. *The problem of negative estimates of variance components.*
+  Annals of Mathematical Statistics 33:273–289, 1962.
+  [doi:10.1214/aoms/1177704731](https://doi.org/10.1214/aoms/1177704731). §6: minimum
+  violator algorithm for rooted trees.
+- [Lee83] C.-I. C. Lee. *The min-max algorithm and isotonic regression.* Annals of
+  Statistics 11:467–477, 1983.
+  [doi:10.1214/aos/1176346153](https://doi.org/10.1214/aos/1176346153).
+- [BC90] M. J. Best, N. Chakravarti. *Active set algorithms for isotonic regression; a
+  unifying framework.* Mathematical Programming 47:425–439, 1990.
+  [doi:10.1007/BF01580873](https://doi.org/10.1007/BF01580873). Total orders only.
 - [Hor72] W. A. Horn. *Single-machine job sequencing with treelike precedence ordering and
   linear delay penalties.* SIAM Journal on Applied Mathematics 23:189–202, 1972.
   [doi:10.1137/0123021](https://doi.org/10.1137/0123021).
