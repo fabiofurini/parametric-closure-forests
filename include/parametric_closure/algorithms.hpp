@@ -49,6 +49,10 @@ ClosureLayerSequence compute_hipac(const Instance& instance);
 ClosureLayerSequence compute_dhpac(const Instance& instance);
 // Specialized dual heap algorithm for out-forests, called HOPaC in the manuscript.
 ClosureLayerSequence compute_hopac(const Instance& instance);
+// HIPaC / HOPaC with local (bottom-up, per-subtree heap) selection of the
+// same contractions. See src/internal/specialized_local.hpp.
+ClosureLayerSequence compute_hipac_local(const Instance& instance);
+ClosureLayerSequence compute_hopac_local(const Instance& instance);
 ClosureLayerSequence compute_rac(const Instance& instance, RaCStats* stats = nullptr);
 // Kolmogorov-Pock-Rolinek (2016) tree dynamic program for weighted L2
 // isotonic regression, specialized to parametric closure: any forest,

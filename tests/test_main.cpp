@@ -241,6 +241,9 @@ void test_dhpac_against_hpac() {
         require(same_sequence(dpac, hpac), "DPaC and HPaC differ on enumerated out-forest");
         require(same_sequence(dhpac, hpac), "DHPaC and HPaC differ on enumerated out-forest");
         require(same_sequence(dhpac, hopac), "DHPaC and HOPaC alias differ");
+        const auto hopac_local = pcf::compute_hopac_local(instance);
+        require_well_formed(instance, hopac_local);
+        require(same_sequence(hopac_local, hpac), "HOPaC (local) and HPaC differ on enumerated out-forest");
         const auto kpr = pcf::compute_kpr(instance);
         require_matches_enumeration(instance, kpr);
         require(same_sequence(kpr, hpac), "KPR and HPaC differ on enumerated out-forest");
@@ -252,6 +255,10 @@ void test_dhpac_against_hpac() {
             const auto dhpac = pcf::compute_dhpac(instance);
             require_well_formed(instance, dhpac);
             require(same_sequence(dhpac, hpac), "DHPaC and HPaC differ on large out-forest");
+            require(same_sequence(pcf::compute_hopac(instance), hpac), "HOPaC and HPaC differ on large out-forest");
+            const auto hopac_local = pcf::compute_hopac_local(instance);
+            require_well_formed(instance, hopac_local);
+            require(same_sequence(hopac_local, hpac), "HOPaC (local) and HPaC differ on large out-forest");
             require(same_sequence(pcf::compute_kpr(instance), hpac), "KPR and HPaC differ on large out-forest");
         }
     }
@@ -272,6 +279,9 @@ void test_hipac_against_hpac() {
         require(same_sequence(dpac, hpac), "DPaC and HPaC differ on enumerated in-forest");
         require(same_sequence(dhpac, hpac), "DHPaC and HPaC differ on enumerated in-forest");
         require(same_sequence(hipac, hpac), "HIPaC and HPaC differ on enumerated in-forest");
+        const auto hipac_local = pcf::compute_hipac_local(instance);
+        require_well_formed(instance, hipac_local);
+        require(same_sequence(hipac_local, hpac), "HIPaC (local) and HPaC differ on enumerated in-forest");
         const auto kpr = pcf::compute_kpr(instance);
         require_matches_enumeration(instance, kpr);
         require(same_sequence(kpr, hpac), "KPR and HPaC differ on enumerated in-forest");
@@ -283,6 +293,9 @@ void test_hipac_against_hpac() {
             const auto hipac = pcf::compute_hipac(instance);
             require_well_formed(instance, hipac);
             require(same_sequence(hipac, hpac), "HIPaC and HPaC differ on large in-forest");
+            const auto hipac_local = pcf::compute_hipac_local(instance);
+            require_well_formed(instance, hipac_local);
+            require(same_sequence(hipac_local, hpac), "HIPaC (local) and HPaC differ on large in-forest");
             require(same_sequence(pcf::compute_kpr(instance), hpac), "KPR and HPaC differ on large in-forest");
         }
     }
@@ -428,6 +441,7 @@ int main() {
         require(same_sequence(pac, dpac), "PaC and DPaC differ");
         require(same_sequence(hpac, dhpac), "HPaC and DHPaC differ");
         require(same_sequence(pac, hipac), "PaC and HIPaC differ");
+        require(same_sequence(pac, pcf::compute_hipac_local(instance)), "PaC and HIPaC (local) differ");
         require(same_sequence(pac, rac), "PaC and RaC differ");
         const auto kpr = pcf::compute_kpr(instance);
         require_well_formed(instance, kpr);

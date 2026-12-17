@@ -8,27 +8,33 @@
 #include <iomanip>
 #include <limits>
 #include <numeric>
-#include <queue>
-#include <set>
 #include <sstream>
 #include <stdexcept>
 
 namespace pcf {
 
 bool is_dag(const Instance& instance) {
-    std::vector<int> degree(instance.n, 0);
-    const auto out = outgoing(instance);
-    for (const auto& arc : instance.arcs) ++degree[arc.head];
-    std::queue<int> queue;
-    for (int v = 0; v < instance.n; ++v) if (degree[v] == 0) queue.push(v);
-    int visited = 0;
-    while (!queue.empty()) {
-        const int u = queue.front();
-        queue.pop();
-        ++visited;
-        for (const int v : out[u]) if (--degree[v] == 0) queue.push(v);
+    // Kahn's algorithm on a compressed (CSR) adjacency: two flat arrays
+    // instead of one vector per vertex.
+    const int n = instance.n;
+    std::vector<int> start(n + 1, 0), degree(n, 0), target(instance.arcs.size());
+    for (const auto& arc : instance.arcs) {
+        ++start[arc.tail + 1];
+        ++degree[arc.head];
     }
-    return visited == instance.n;
+    for (int v = 0; v < n; ++v) start[v + 1] += start[v];
+    {
+        std::vector<int> fill(start.begin(), start.end() - 1);
+        for (const auto& arc : instance.arcs) target[fill[arc.tail]++] = arc.head;
+    }
+    std::vector<int> queue;
+    queue.reserve(n);
+    for (int v = 0; v < n; ++v) if (degree[v] == 0) queue.push_back(v);
+    for (std::size_t head = 0; head < queue.size(); ++head) {
+        const int u = queue[head];
+        for (int i = start[u]; i < start[u + 1]; ++i) if (--degree[target[i]] == 0) queue.push_back(target[i]);
+    }
+    return static_cast<int>(queue.size()) == n;
 }
 
 bool is_forest(const Instance& instance) {
@@ -86,13 +92,16 @@ void validate_instance(const Instance& instance, bool require_forest) {
     if (total_absolute_profit > limit || total_weight > limit) {
         throw std::invalid_argument("instance coefficient totals exceed the exact arithmetic safety bound");
     }
-    std::set<std::pair<int, int>> seen;
+    std::vector<std::uint64_t> keys;
+    keys.reserve(instance.arcs.size());
     for (const auto& arc : instance.arcs) {
         if (arc.tail < 0 || arc.tail >= instance.n || arc.head < 0 || arc.head >= instance.n || arc.tail == arc.head) {
             throw std::invalid_argument("invalid closure arc endpoint");
         }
-        if (!seen.insert({arc.tail, arc.head}).second) throw std::invalid_argument("duplicate closure arc");
+        keys.push_back((static_cast<std::uint64_t>(arc.tail) << 32) | static_cast<std::uint32_t>(arc.head));
     }
+    std::sort(keys.begin(), keys.end());
+    if (std::adjacent_find(keys.begin(), keys.end()) != keys.end()) throw std::invalid_argument("duplicate closure arc");
     if (!is_dag(instance)) throw std::invalid_argument("closure graph must be acyclic");
     if (require_forest && !is_forest(instance)) throw std::invalid_argument("algorithm requires an underlying forest");
 }
