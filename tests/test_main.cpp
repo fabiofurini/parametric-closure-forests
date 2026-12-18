@@ -428,6 +428,85 @@ void test_rac_exhaustive_small() {
 
 }  // namespace
 
+// Threshold of vertex u: the ratio of the closure layer that contains it.
+pcf::Ratio threshold_of(const pcf::ClosureLayerSequence& sequence, int u) {
+    for (const auto& layer : sequence.layers) {
+        if (std::binary_search(layer.nodes.begin(), layer.nodes.end(), u)) return layer.ratio();
+    }
+    throw std::runtime_error("vertex missing from layer sequence");
+}
+
+// Independent check of the static PaC priorities: alpha_e must equal the
+// threshold of the tail of e in the forest without e, computed here by KPR.
+void require_priorities_by_deletion(const pcf::Instance& instance, const std::vector<pcf::Ratio>& alpha) {
+    require(alpha.size() == instance.arcs.size(), "static PaC returned a wrong number of priorities");
+    for (std::size_t e = 0; e < instance.arcs.size(); ++e) {
+        pcf::Instance reduced = instance;
+        reduced.arcs.erase(reduced.arcs.begin() + static_cast<std::ptrdiff_t>(e));
+        const pcf::Ratio expected = threshold_of(pcf::compute_kpr(reduced), instance.arcs[e].tail);
+        require(pcf::compare(alpha[e], expected) == 0, "static PaC priority differs from the deletion threshold");
+    }
+}
+
+pcf::Instance relabeled(const pcf::Instance& instance, std::mt19937& generator) {
+    std::vector<int> label(instance.n);
+    std::iota(label.begin(), label.end(), 0);
+    std::shuffle(label.begin(), label.end(), generator);
+    pcf::Instance result = instance;
+    for (int v = 0; v < instance.n; ++v) {
+        result.profit[label[v]] = instance.profit[v];
+        result.weight[label[v]] = instance.weight[v];
+    }
+    for (auto& arc : result.arcs) arc = {label[arc.tail], label[arc.head]};
+    std::shuffle(result.arcs.begin(), result.arcs.end(), generator);
+    return result;
+}
+
+void test_static_pac() {
+    std::mt19937 generator(20261218);
+    // Small forests: enumeration oracle, KPR, and priorities by deletion.
+    for (int trial = 0; trial < 400; ++trial) {
+        const int n = 1 + trial % 14;
+        pcf::Instance instance = trial % 3 == 0 ? random_forest(n, generator)
+                               : trial % 3 == 1 ? random_in_forest(n, generator)
+                                                : random_out_forest(n, generator);
+        if (trial % 2) instance = relabeled(instance, generator);
+        std::vector<pcf::Ratio> alpha;
+        const auto spac = pcf::compute_static_pac(instance, &alpha);
+        require_well_formed(instance, spac);
+        require_matches_enumeration(instance, spac);
+        require(same_sequence(spac, pcf::compute_kpr(instance)), "static PaC and KPR differ on small forest");
+        require_priorities_by_deletion(instance, alpha);
+    }
+    // Ties: few distinct profits and unit weights, many equal thresholds.
+    for (int trial = 0; trial < 200; ++trial) {
+        pcf::Instance instance = random_forest(2 + trial % 40, generator);
+        for (auto& p : instance.profit) p = p % 3;
+        for (auto& w : instance.weight) w = 1;
+        std::vector<pcf::Ratio> alpha;
+        const auto spac = pcf::compute_static_pac(instance, &alpha);
+        require_well_formed(instance, spac);
+        require(same_sequence(spac, pcf::compute_kpr(instance)), "static PaC and KPR differ with ties");
+        require_priorities_by_deletion(instance, alpha);
+    }
+    // Larger forests and structured trees against KPR.
+    for (const int n : {200, 1000, 3000}) {
+        for (int trial = 0; trial < 5; ++trial) {
+            for (const auto& instance : {random_forest(n, generator), random_in_forest(n, generator),
+                                         random_out_forest(n, generator)}) {
+                const auto shuffled = relabeled(instance, generator);
+                require(same_sequence(pcf::compute_static_pac(shuffled), pcf::compute_kpr(shuffled)),
+                        "static PaC and KPR differ on large forest");
+            }
+        }
+        for (const std::string shape : {"path", "binary", "star"}) {
+            const auto instance = structured_tree(n, shape);
+            require(same_sequence(pcf::compute_static_pac(instance), pcf::compute_kpr(instance)),
+                    "static PaC and KPR differ on structured tree");
+        }
+    }
+}
+
 int main() {
     try {
         const auto instance = mixed_tree();
@@ -454,6 +533,7 @@ int main() {
         require_well_formed(instance, kpr);
         require_matches_enumeration(instance, kpr);
         require(same_sequence(pac, kpr), "PaC and KPR differ");
+        require(same_sequence(pac, pcf::compute_static_pac(instance)), "PaC and static PaC differ");
         require_well_formed(instance, pac);
         require_well_formed(instance, rac);
         test_rac_exhaustive_small();
@@ -462,6 +542,7 @@ int main() {
         test_hipac_against_hpac();
         test_rac_differential();
         test_structured_rac_differential();
+        test_static_pac();
         std::cout << "pcf tests passed\n";
     } catch (const std::exception& error) {
         std::cerr << "pcf test failure: " << error.what() << '\n';

@@ -20,6 +20,7 @@ add_library(pcf
     src/hopac.cpp
     src/rac.cpp
     src/kpr.cpp
+    src/static_pac.cpp
 )
 target_include_directories(pcf PUBLIC include PRIVATE src)
 target_compile_options(pcf PRIVATE -Wall -Wextra -Wpedantic)
@@ -64,3 +65,8 @@ else()
     "solver from its own repository (it is not redistributed here). Only the "
     "campaign-H comparison needs it.")
 endif()
+
+# Scaling comparison of static PaC and KPR on synthetic trees up to 10^6
+# vertices (docs/STATIC_PAC.md).
+add_executable(pcf_static_scaling tools/static_pac_scaling.cpp)
+target_link_libraries(pcf_static_scaling PRIVATE pcf)

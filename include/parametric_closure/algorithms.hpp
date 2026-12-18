@@ -62,5 +62,11 @@ ClosureLayerSequence compute_rac(const Instance& instance, RaCStats* stats = nul
 // isotonic regression, specialized to parametric closure: any forest,
 // O(n log n) time, O(n) space, exact integer arithmetic. See src/kpr.cpp.
 ClosureLayerSequence compute_kpr(const Instance& instance);
+// Static-priority Peel-and-Contract: every arc gets, once, the threshold of
+// its tail in the forest without that arc, and the schedule contracts and
+// peels in that order. Any forest, O(n log n) time and space, exact integer
+// arithmetic. If priorities is not null it receives alpha_e for every arc, in
+// the order of instance.arcs. See src/static_pac.cpp and docs/STATIC_PAC.md.
+ClosureLayerSequence compute_static_pac(const Instance& instance, std::vector<Ratio>* priorities = nullptr);
 
 }  // namespace pcf

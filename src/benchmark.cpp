@@ -36,6 +36,7 @@ pcf::ClosureLayerSequence run(const pcf::Instance& instance, const std::string& 
     if (algorithm == "hopac_local") return pcf::compute_hopac_local(instance);
     if (algorithm == "rac") return pcf::compute_rac(instance, rac_stats);
     if (algorithm == "kpr") return pcf::compute_kpr(instance);
+    if (algorithm == "static_pac") return pcf::compute_static_pac(instance);
     throw std::invalid_argument("unknown algorithm: " + algorithm);
 }
 
