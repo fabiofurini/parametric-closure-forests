@@ -48,6 +48,15 @@ enumerated in- and out-forests, and must return exactly the same sequence as
 As an internal consistency check, `compute_kpr` also verifies that every
 level set's ratio $P/W$ equals its computed threshold and throws otherwise.
 
+## Static PaC (added December 2026)
+
+`Static PaC` (`src/static_pac.cpp`) is checked against the enumeration oracle
+and KPR on 400 random, in- and out-forests with up to 14 vertices (half of them
+relabeled and with shuffled arcs), and against KPR on larger random and
+structured forests. Its arc priorities are checked one by one, with no use of
+the invariance result: each must equal the threshold of the arc's tail that
+KPR computes on the forest without that arc. See [`STATIC_PAC.md`](STATIC_PAC.md).
+
 ## RaC-specific audit
 
 `RaC` (the rake-and-compress/top-tree algorithm) was ported from an

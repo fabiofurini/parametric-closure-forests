@@ -52,6 +52,7 @@ closure problem separately at each $\lambda$.
 | `hopac` | **HOPaC** | Heap-based Out-tree Peel-and-Contract (out-forests only); data structures rewritten in December 2026, see [`docs/HIPAC_HOPAC.md`](docs/HIPAC_HOPAC.md) | $O(n\log n)$ |
 | `hopac_local` | **HOPaC-local** | Dual of `hipac_local` | $O(n\log n)$ |
 | `rac` | **RaC** | Rake-and-Compress / top-tree algorithm, any tree | $O(n\log n)$ |
+| `static_pac` | **Static PaC** | Peel-and-Contract with static priorities (December 2026): every arc's priority computed once in three passes, then one sorted arc list, a sink heap and union-find; any forest, see [`docs/STATIC_PAC.md`](docs/STATIC_PAC.md) | $O(n\log n)$ |
 | — | **FPHPF** | Fully parametric pseudoflow / HPF (Hochbaum group, v2 2025), third-party comparison baseline | $O(mn\log n)$ |
 
 `PaC`'s two moves (peel the current best final vertices, contract an arc)
@@ -166,6 +167,7 @@ Each topic has its own page:
 | [`docs/EXPERIMENTAL_PROTOCOL.md`](docs/EXPERIMENTAL_PROTOCOL.md) | Measurement protocol, statistics, and the official campaign design (A–E, G) |
 | [`docs/RAC_SPECIFICATION.md`](docs/RAC_SPECIFICATION.md) | `RaC`'s implementation contract, frozen against the manuscript |
 | [`docs/RAC_AUDIT.md`](docs/RAC_AUDIT.md) | Line-by-line audit of the ported `RaC` source against that contract |
+| [`docs/STATIC_PAC.md`](docs/STATIC_PAC.md) | Static PaC (December 2026): the algorithm, its checks, and the comparison with KPR on the official instances and up to $10^6$ vertices |
 | [`docs/HIPAC_HOPAC.md`](docs/HIPAC_HOPAC.md) | The December 2026 implementations of HIPaC/HOPaC (and their local versions), HPaC and HPaC-PD: what was slow in v0.4.0, what changed, the checks, and the campaign on the official instances against v0.4.0 and KPR |
 | [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) | Regenerating instances, rebuilding tables, the clean-clone independence checklist, release contents |
 | [`docs/report/`](docs/report/) | The full computational report, one page per section: results, tables, plots and the reading of each figure |

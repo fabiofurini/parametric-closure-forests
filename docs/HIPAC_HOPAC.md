@@ -215,6 +215,11 @@ different answer to the asymptotic part of the question:
 The proof and the code are not yet part of this repository. They are being read
 independently before any claim is made.
 
+**Update (18 December 2026).** An optimized implementation is now in the repository as
+`static_pac`, with tests and a paired campaign against KPR on the official instances:
+see [`STATIC_PAC.md`](STATIC_PAC.md). KPR stays faster on every mixed forest, path,
+binary tree, star and out-forest. On in-forests the two are level.
+
 ## 6. Correctness checks
 
 - The full `pcf_tests` suite:
