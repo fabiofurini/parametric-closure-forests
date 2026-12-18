@@ -191,7 +191,9 @@ struct IndexedHeap {
         for (const Item& item : heap) position[item.id] = -1;
         heap.resize(ids.size());
         for (int i = 0; i < static_cast<int>(ids.size()); ++i) place(i, Item{(*key)[ids[i]].q, ids[i]});
-        for (int i = (static_cast<int>(heap.size()) - 2) / 4; i >= 0; --i) sift_down(i);
+        // (size - 2) / 4 truncates to 0 when the heap is empty: skip that case.
+        if (heap.size() > 1)
+            for (int i = (static_cast<int>(heap.size()) - 2) / 4; i >= 0; --i) sift_down(i);
     }
     bool empty() const { return heap.empty(); }
     bool contains(int v) const { return position[v] >= 0; }
